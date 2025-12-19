@@ -20,7 +20,7 @@ class TerminalBuilder {
     }
 
     public static function simple(width: Int, height: Int, title: String): TerminalBuilder {
-        var simpleConsole = new SimpleConsole(80, 50);
+        var simpleConsole = new SimpleConsole(width, height);
         var tb = new TerminalBuilder(width, height, title, simpleConsole);
         return tb;
     }
