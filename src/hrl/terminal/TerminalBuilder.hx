@@ -16,19 +16,22 @@ class TerminalBuilder {
     private var title: String;
 
     private var console: Console;
-    private var font: Font;
 
-    public function new(width: Int, height: Int, title: String, console: Console, font: Font) {
+    private var font: Font;
+    private var fontFile: String;
+
+    public function new(width: Int, height: Int) {
         this.width = width;
         this.height = height;
-        this.title = title;
-        this.console = console;
-        this.font = font;
     }
 
     public static function simple(width: Int, height: Int, title: String): TerminalBuilder {
         var simpleConsole = new SimpleConsole(width, height);
-        var tb = new TerminalBuilder(width, height, title, simpleConsole, createDefaultFont8x8());
+        var tb = new TerminalBuilder(width, height)
+            .withTitle(title)
+            .withConsole(simpleConsole)
+            .withFont(createFont8x8())
+            .withFontFile("terminal8x8.png");
         return tb;
     }
 
@@ -42,19 +45,29 @@ class TerminalBuilder {
         return this;
     }
 
+    public function withFontFile(fontFile: String): TerminalBuilder {
+        this.fontFile = fontFile;
+        return this;
+    }
+
+    public function withConsole(console: Console): TerminalBuilder {
+        this.console = console;
+        return this;
+    }
+
     public function build(): Terminal {
         switch(TERMINAL_BACKEND) {
             case "heaps":
-                return new HeapsTerminal(this.width, this.height, this.font);
+                return new HeapsTerminal(this.width, this.height, this.console, cast (this.font, HeapsFont), this.fontFile);
             case _:
                 throw new Exception("Unknown Terminal Backend Selected");
         }
     }
 
-    private static function createDefaultFont8x8(): Font {
+    private static function createFont8x8(): Font {
         switch(TERMINAL_BACKEND) {
             case "heaps":
-                return new HeapsFont(hxd.Res.terminal8x8, 8, 8);
+                return new HeapsFont(8, 8);
             case _:
                 throw new Exception("Unknown Terminal Backend Selected");
         }

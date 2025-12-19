@@ -23,8 +23,6 @@ class SimpleConsole implements Console {
         for (i in 0...num_tiles) {
             tiles[i] = new Tile(0, Color.WHITE, Color.BLACK);
         }
-
-
     }
 
     public function at(x: Int, y: Int): Int {

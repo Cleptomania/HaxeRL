@@ -3,20 +3,26 @@ package hrl.terminal.backends.heaps;
 import hrl.terminal.Terminal;
 import hrl.terminal.console.Console;
 
-class HeapsTerminal extends Terminal {
+class HeapsTerminal extends hxd.App implements Terminal {
 
-    private var heapsApp: hxd.App;
+    public var widthPixels: Int;
+    public var heightPixels: Int;
 
-    public function new(widthPixels: Int, heightPixels: Int, console: Console, font: HeapsFont) {
-        super(widthPixels, heightPixels, console, font);
-        this.heapsApp = new HeapsTerminalApp();
+    public var console: Console;
+
+    public var font: Font;
+    private var fontFile: String;
+
+    public function new(widthPixels: Int, heightPixels: Int, console: Console, font: HeapsFont, fontFile: String) {
+        super();
+        this.widthPixels = widthPixels;
+        this.heightPixels = heightPixels;
+        this.console = console;
+        this.font = font;
     }
-
-}
-
-class HeapsTerminalApp extends hxd.App {
 
     override function init() {
-
+        this.font.load(fontFile);
     }
+
 }
