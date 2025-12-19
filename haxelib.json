@@ -1,0 +1,13 @@
+{
+    "name": "HaxeRL",
+    "url": "https://github.com/Cleptomania/HaxeRL",
+    "license": "MIT",
+    "tags": ["roguelike", "framework", "library"],
+    "description": "A Library for making Roguelike games. Provides a terminal like interface for text-based rendering and comming Roguelike utilities.",
+    "version": "0.1.0",
+    "classPath": "src/",
+    "contributors": ["Cleptomania"],
+    "dependencies": {
+        "heaps": ""
+    }
+}
