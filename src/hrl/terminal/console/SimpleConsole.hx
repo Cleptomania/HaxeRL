@@ -2,7 +2,9 @@ package hrl.terminal.console;
 
 import haxe.ds.Vector;
 
+import hrl.CP437.to_cp437;
 import hrl.Color;
+import hrl.util.StringIterator;
 import hrl.terminal.console.Console;
 
 class SimpleConsole implements Console {
@@ -39,6 +41,24 @@ class SimpleConsole implements Console {
             tile.background = color;
         }
         
+        this.dirty = true;
+    }
+
+    public function print(x: Int, y: Int, text: String, ?foreground: Null<RGBA>, ?background: Null<RGBA>): Void {
+        if (foreground == null) foreground = Color.WHITE;
+        if (background == null) background = Color.BLACK;
+        var it = new StringIterator(text);
+        for (char in it) {
+            var cp = to_cp437(char);
+            var index = this.tryAt(x, y);
+            if (index != null) {
+                this.tiles[index].glyph = cp;
+                this.tiles[index].foreground = foreground;
+                this.tiles[index].background = background;
+            }
+            x += 1;
+        }
+
         this.dirty = true;
     }
 
