@@ -37,18 +37,14 @@ class Sandbox extends hrl.App {
     }
 
     private function playerInput(): Void {
-        if (this.isKeyDown(hrl.Key.LEFT)) {
+        if (this.isKeyDown(hrl.Key.LEFT) || this.isKeyDown(hrl.Key.A))
             playerX--;
-        }
-        if (this.isKeyDown(hrl.Key.RIGHT)) {
+        if (this.isKeyDown(hrl.Key.RIGHT) || this.isKeyDown(hrl.Key.D))
             playerX++;
-        }
-        if (this.isKeyDown(hrl.Key.UP)) {
+        if (this.isKeyDown(hrl.Key.UP) || this.isKeyDown(hrl.Key.W))
             playerY--;
-        }
-        if (this.isKeyDown(hrl.Key.DOWN)) {
+        if (this.isKeyDown(hrl.Key.DOWN) || this.isKeyDown(hrl.Key.S))
             playerY++;
-        }
     }
 
     public static function main() {
