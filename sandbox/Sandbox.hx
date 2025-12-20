@@ -9,7 +9,7 @@ var TILE_WIDTH: Int = 8;
 var TILE_HEIGHT: Int = 8;
 var FONT_FILE: String = "terminal8x8.png";
 
-class Sandbox extends hrl.App{
+class Sandbox extends hrl.App {
 
     var console: Console;
 
@@ -37,16 +37,16 @@ class Sandbox extends hrl.App{
     }
 
     private function playerInput(): Void {
-        if (this.isKeyDown(hxd.Key.LEFT)) {
+        if (this.isKeyDown(hrl.Key.LEFT)) {
             playerX--;
         }
-        if (this.isKeyDown(hxd.Key.RIGHT)) {
+        if (this.isKeyDown(hrl.Key.RIGHT)) {
             playerX++;
         }
-        if (this.isKeyDown(hxd.Key.UP)) {
+        if (this.isKeyDown(hrl.Key.UP)) {
             playerY--;
         }
-        if (this.isKeyDown(hxd.Key.DOWN)) {
+        if (this.isKeyDown(hrl.Key.DOWN)) {
             playerY++;
         }
     }
