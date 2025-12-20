@@ -29,14 +29,14 @@ class TerminalBuilder {
         this.height = height;
     }
 
-    public static function simple(width: Int, height: Int, title: String): TerminalBuilder {
+    public static function simple(width: Int, height: Int, title: String, tileWidth: Int, tileHeight: Int, fontFile: String): TerminalBuilder {
         var simpleConsole = new SimpleConsole(width, height);
         var tb = new TerminalBuilder(width, height)
             .withTitle(title)
             .withConsole(simpleConsole)
-            .withBackend(HEAPS)
-            .withFont(createFont8x8(HEAPS))
-            .withFontFile("terminal8x8.png");
+            .withFontFile(fontFile)
+            .withBackend(HEAPS);
+        tb.withFont(TerminalBuilder.createFont(tb.backend, tileWidth, tileHeight));
         return tb;
     }
 
@@ -81,10 +81,10 @@ class TerminalBuilder {
         }
     }
 
-    private static function createFont8x8(backend: TerminalBackend): Font {
+    private static function createFont(backend: TerminalBackend, tileWidth: Int, tileHeight: Int): Font {
         switch(backend) {
             case HEAPS:
-                return new HeapsFont(8, 8);
+                return new HeapsFont(tileWidth, tileHeight);
             case _:
                 throw new Exception("Unknown Terminal Backend Selected");
         }
