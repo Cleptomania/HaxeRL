@@ -11,8 +11,6 @@ var FONT_FILE: String = "terminal8x8.png";
 
 class Sandbox extends hrl.App {
 
-    var console: Console;
-
     var playerX: Int = 40;
     var playerY: Int = 25;
 
@@ -21,8 +19,6 @@ class Sandbox extends hrl.App {
     public function new() {
         var builder = TerminalBuilder.simple(SCREEN_WIDTH, SCREEN_HEIGHT, "HaxeRL Sandbox", TILE_WIDTH, TILE_HEIGHT, FONT_FILE);
         super(builder.build());
-
-        this.console = this.terminal.console;
     }
 
     public function tick(delta: Float): Void {
