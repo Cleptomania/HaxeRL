@@ -28,6 +28,6 @@ interface Console {
 
     public function clear(?color: RGBA): Void;
 
-    public function set(x: Int, y: Int, glyph: Int, foreground: RGBA, background: RGBA): Void;
+    public function set(x: Int, y: Int, glyph: Int, foreground: RGBA, ?background: RGBA): Void;
 
 }

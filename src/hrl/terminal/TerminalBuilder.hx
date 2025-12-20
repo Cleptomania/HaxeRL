@@ -17,7 +17,7 @@ class TerminalBuilder {
     private var width: Int;
     private var height: Int;
 
-    private var title: String;
+    private var title: String = "";
 
     private var console: Console;
 
@@ -36,7 +36,7 @@ class TerminalBuilder {
             .withConsole(simpleConsole)
             .withBackend(HEAPS)
             .withFont(createFont8x8(HEAPS))
-            .withFontFile("terminal8x8.png");
+            .withFontFile("terminal8x8_alpha.png");
         return tb;
     }
 
@@ -68,7 +68,14 @@ class TerminalBuilder {
     public function build(): Terminal {
         switch(this.backend) {
             case HEAPS:
-                return new HeapsTerminal(this.width, this.height, this.console, cast (this.font, HeapsFont), this.fontFile);
+                return new HeapsTerminal(
+                    this.width * this.font.tileWidth,
+                    this.height * this.font.tileHeight,
+                    this.title,
+                    this.console,
+                    cast (this.font, HeapsFont),
+                    this.fontFile
+                );
             case _:
                 throw new Exception("Unknown Terminal Backend Selected");
         }

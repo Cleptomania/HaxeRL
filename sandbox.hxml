@@ -1,0 +1,7 @@
+-cp src
+-cp sandbox
+-lib heaps
+-lib hlsdl
+-hl sandbox.hl
+
+-main Sandbox

@@ -42,11 +42,12 @@ class SimpleConsole implements Console {
         this.dirty = true;
     }
 
-    public function set(x: Int, y: Int, glyph: Int, foreground: RGBA, background: RGBA): Void {
+    public function set(x: Int, y: Int, glyph: Int, foreground: RGBA, ?background: RGBA): Void {
         var index: Null<Int> = this.tryAt(x, y);
         if (index != null) {
             this.tiles[index].glyph = glyph;
             this.tiles[index].foreground = foreground;
+            if (background == null) background = Color.BLACK;
             this.tiles[index].background = background;
         }
 

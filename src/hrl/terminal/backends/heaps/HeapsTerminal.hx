@@ -7,6 +7,7 @@ class HeapsTerminal extends hxd.App implements Terminal {
 
     public var widthPixels: Int;
     public var heightPixels: Int;
+    public var title: String;
 
     public var console: Console;
 
@@ -17,15 +18,21 @@ class HeapsTerminal extends hxd.App implements Terminal {
     private var backgroundColorGroup: h2d.TileGroup;
     private var colorTileCache: Map<Int, h2d.Tile> = new Map();
 
-    public function new(widthPixels: Int, heightPixels: Int, console: Console, font: HeapsFont, fontFile: String) {
+    public function new(widthPixels: Int, heightPixels: Int, title: String, console: Console, font: HeapsFont, fontFile: String) {
         super();
         this.widthPixels = widthPixels;
         this.heightPixels = heightPixels;
+        this.title = title;
         this.console = console;
         this.font = font;
+        this.fontFile = fontFile;
     }
 
     override function init() {
+        hxd.Window.getInstance().resize(this.widthPixels, this.heightPixels);
+        hxd.Window.getInstance().title = this.title;
+
+        hxd.Res.initLocal();
         this.font.load(fontFile);
         
         this.backgroundColorGroup = new h2d.TileGroup(this.font.backgroundTile);

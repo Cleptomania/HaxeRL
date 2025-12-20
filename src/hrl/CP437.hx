@@ -1,4 +1,4 @@
-package hrl.terminal;
+package hrl;
 
 function to_cp437(c: String): Int {
     switch(c) {
