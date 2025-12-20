@@ -1,15 +1,19 @@
 package hrl;
 
 typedef RGB = {
-    r: Int,
-    g: Int,
-    b: Int,
+    r: Float,
+    g: Float,
+    b: Float,
 }
 
 typedef RGBA = {
     > RGB,
-    a: Int
+    a: Float
 }
 
-var WHITE: RGBA = {r: 255, g: 255, b: 255, a: 255};
-var BLACK: RGBA = {r: 255, g: 255, b: 255, a: 255};
+// TODO: I'd rather these be defined as integers, and somehow auto-normalized into floats.
+var WHITE: RGBA = {r: 1.0, g: 1.0, b: 1.0, a: 1.0};
+var BLACK: RGBA = {r: 0.0, g: 0.0, b: 0.0, a: 1.0};
+var RED: RGBA   = {r: 1.0, g: 0.0, b: 0.0, a: 1.0};
+var GREEN: RGBA = {r: 0.0, g: 1.0, b: 0.0, a: 1.0};
+var BLUE: RGBA  = {r: 0.0, g: 0.0, b: 1.0, a: 1.0};

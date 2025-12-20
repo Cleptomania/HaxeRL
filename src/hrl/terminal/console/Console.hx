@@ -1,5 +1,7 @@
 package hrl.terminal.console;
 
+import haxe.ds.Vector;
+
 import hrl.Color;
 
 @:structInit class Tile {
@@ -18,6 +20,9 @@ interface Console {
 
     public var width: Int;
     public var height: Int;
+
+    public var dirty: Bool;
+    public var tiles: Vector<Tile>;
 
     public function at(x: Int, y: Int): Int;
 

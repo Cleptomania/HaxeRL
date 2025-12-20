@@ -10,8 +10,12 @@ class HeapsTerminal extends hxd.App implements Terminal {
 
     public var console: Console;
 
-    public var font: Font;
+    public var font: HeapsFont;
     private var fontFile: String;
+
+    private var group: h2d.TileGroup;
+    private var backgroundColorGroup: h2d.TileGroup;
+    private var colorTileCache: Map<Int, h2d.Tile> = new Map();
 
     public function new(widthPixels: Int, heightPixels: Int, console: Console, font: HeapsFont, fontFile: String) {
         super();
@@ -23,6 +27,46 @@ class HeapsTerminal extends hxd.App implements Terminal {
 
     override function init() {
         this.font.load(fontFile);
+        
+        this.backgroundColorGroup = new h2d.TileGroup(this.font.backgroundTile);
+        s2d.add(this.backgroundColorGroup, 0);
+        this.group = new h2d.TileGroup(this.font.bitmap);
+        s2d.add(this.group, 1);
     }
 
+    override function update(delta: Float) {
+        if (this.console.dirty) {
+            this.group.clear();
+
+            for (y in 0...this.console.height) {
+                for (x in 0...this.console.width) {
+                    var index = this.console.at(x, y);
+                    var tile = this.console.tiles[index];
+                    var glyphTile = this.font.tiles[tile.glyph];
+
+                    this.backgroundColorGroup.addColor(
+                        x * this.font.tileWidth,
+                        y * this.font.tileHeight,
+                        tile.background.r,
+                        tile.background.g,
+                        tile.background.b,
+                        tile.background.a,
+                        this.font.backgroundTile
+                    );
+
+                    this.group.addColor(
+                        x * this.font.tileWidth,
+                        y * this.font.tileHeight,
+                        tile.foreground.r,
+                        tile.foreground.g,
+                        tile.foreground.b,
+                        tile.foreground.a,
+                        glyphTile
+                    );
+                }
+            }
+
+            this.console.dirty = false;
+        }
+    }
 }

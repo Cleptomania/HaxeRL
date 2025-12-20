@@ -49,6 +49,8 @@ class SimpleConsole implements Console {
             this.tiles[index].foreground = foreground;
             this.tiles[index].background = background;
         }
+
+        this.dirty = true;
     }
 
     public function inBounds(x: Int, y: Int): Bool {

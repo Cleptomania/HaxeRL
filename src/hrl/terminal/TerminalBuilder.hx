@@ -6,9 +6,13 @@ import hrl.terminal.backends.heaps.HeapsFont;
 import hrl.terminal.console.SimpleConsole;
 import hrl.terminal.console.Console;
 
+enum TerminalBackend {
+    HEAPS;
+}
+
 class TerminalBuilder {
 
-    public static var TERMINAL_BACKEND: String = "heaps";
+    public var backend: TerminalBackend = HEAPS;
 
     private var width: Int;
     private var height: Int;
@@ -30,7 +34,8 @@ class TerminalBuilder {
         var tb = new TerminalBuilder(width, height)
             .withTitle(title)
             .withConsole(simpleConsole)
-            .withFont(createFont8x8())
+            .withBackend(HEAPS)
+            .withFont(createFont8x8(HEAPS))
             .withFontFile("terminal8x8.png");
         return tb;
     }
@@ -55,18 +60,23 @@ class TerminalBuilder {
         return this;
     }
 
+    public function withBackend(backend: TerminalBackend): TerminalBuilder {
+        this.backend = backend;
+        return this;
+    }
+
     public function build(): Terminal {
-        switch(TERMINAL_BACKEND) {
-            case "heaps":
+        switch(this.backend) {
+            case HEAPS:
                 return new HeapsTerminal(this.width, this.height, this.console, cast (this.font, HeapsFont), this.fontFile);
             case _:
                 throw new Exception("Unknown Terminal Backend Selected");
         }
     }
 
-    private static function createFont8x8(): Font {
-        switch(TERMINAL_BACKEND) {
-            case "heaps":
+    private static function createFont8x8(backend: TerminalBackend): Font {
+        switch(backend) {
+            case HEAPS:
                 return new HeapsFont(8, 8);
             case _:
                 throw new Exception("Unknown Terminal Backend Selected");
