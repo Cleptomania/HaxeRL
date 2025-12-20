@@ -5,6 +5,8 @@ import hrl.terminal.console.Console;
 
 class HeapsTerminal extends hxd.App implements Terminal {
 
+    public var app: hrl.App;
+
     public var widthPixels: Int;
     public var heightPixels: Int;
     public var title: String;
@@ -42,6 +44,10 @@ class HeapsTerminal extends hxd.App implements Terminal {
     }
 
     override function update(delta: Float) {
+        if (app != null) {
+            app.tick(delta);
+        }
+
         if (this.console.dirty) {
             this.group.clear();
 
@@ -75,5 +81,13 @@ class HeapsTerminal extends hxd.App implements Terminal {
 
             this.console.dirty = false;
         }
+    }
+
+    public function registerApp(app: hrl.App): Void {
+        this.app = app;
+    }
+
+    public function isKeyDown(keyCode: Int): Bool {
+        return hxd.Key.isDown(keyCode);
     }
 }
