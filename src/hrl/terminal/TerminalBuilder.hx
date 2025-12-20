@@ -36,7 +36,7 @@ class TerminalBuilder {
             .withConsole(simpleConsole)
             .withBackend(HEAPS)
             .withFont(createFont8x8(HEAPS))
-            .withFontFile("terminal8x8_alpha.png");
+            .withFontFile("terminal8x8.png");
         return tb;
     }
 

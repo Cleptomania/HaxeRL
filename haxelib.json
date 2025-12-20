@@ -4,7 +4,7 @@
     "license": "MIT",
     "tags": ["roguelike", "framework", "library"],
     "description": "A Library for making Roguelike games. Provides a terminal like interface for text-based rendering and comming Roguelike utilities.",
-    "version": "0.1.0",
+    "version": "1.0.0-alpha.1",
     "classPath": "src/",
     "contributors": ["Cleptomania"],
     "dependencies": {
