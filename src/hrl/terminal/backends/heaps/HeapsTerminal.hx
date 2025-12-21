@@ -34,6 +34,8 @@ class HeapsTerminal extends hxd.App implements Terminal {
         hxd.Window.getInstance().resize(this.widthPixels, this.heightPixels);
         hxd.Window.getInstance().title = this.title;
 
+        hxd.Window.getInstance().addEventTarget(onEvent);
+
         hxd.Res.initLocal();
         this.font.load(fontFile);
         
@@ -41,6 +43,21 @@ class HeapsTerminal extends hxd.App implements Terminal {
         s2d.add(this.backgroundColorGroup, 0);
         this.group = new h2d.TileGroup(this.font.bitmap);
         s2d.add(this.group, 1);
+    }
+
+    function onEvent(event: hxd.Event): Void {
+        switch(event.kind) {
+            case EKeyDown:
+                var keyDown = new hrl.Event.KeyDown(event.keyCode);
+                this.app.onEvent(keyDown);
+                this.app.onKeyDown(keyDown);
+            case EKeyUp:
+                var keyUp = new hrl.Event.KeyUp(event.keyCode);
+                this.app.onEvent(keyUp);
+                this.app.onKeyUp(keyUp);
+            case _:
+
+        }
     }
 
     override function update(delta: Float) {

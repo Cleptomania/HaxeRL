@@ -11,9 +11,24 @@ abstract class App {
         this.console = terminal.console;
     }
 
-    abstract public function tick(delta: Float): Void;
+    public function tick(delta: Float): Void {
+
+    }
 
     public function isKeyDown(keyCode: Int): Bool {
         return this.terminal.isKeyDown(keyCode);
     }
+
+    public function onEvent(event: hrl.Event): Void {
+
+    }
+
+    public function onKeyDown(event: hrl.Event.KeyDown): Void {
+
+    }
+
+    public function onKeyUp(event: hrl.Event.KeyUp): Void {
+
+    }
+
 }
