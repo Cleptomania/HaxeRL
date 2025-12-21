@@ -2,6 +2,10 @@ package hrl;
 
 class Random {
 
+    public static inline function bool(): Bool {
+        return Math.random() < 0.5;
+    }
+
     public static inline function int(min: Int, max: Int): Int {
         return Math.floor(Math.random() * (max - min)) + min;
     }
